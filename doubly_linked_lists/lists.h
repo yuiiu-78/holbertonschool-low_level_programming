@@ -5,9 +5,9 @@
 
 /**
  * struct dlistint_s - doubly linked list
- * @n: integer stored in the node
- * @prev: pointer to the previous node
- * @next: pointer to the next node
+ * @n: integer
+ * @prev: points to the previous node
+ * @next: points to the next node
  */
 typedef struct dlistint_s
 {
@@ -19,5 +19,6 @@ typedef struct dlistint_s
 size_t print_dlistint(const dlistint_t *h);
 size_t dlistint_len(const dlistint_t *h);
 dlistint_t *add_dnodeint(dlistint_t **head, const int n);
+dlistint_t *add_dnodeint_end(dlistint_t **head, const int n);
 
 #endif
