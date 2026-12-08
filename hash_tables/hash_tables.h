@@ -1,8 +1,17 @@
+
 #ifndef HASH_TABLES_H
 #define HASH_TABLES_H
 
 #include <stddef.h>
 
+/**
+ * struct hash_node_s - Hash table node
+ *
+ * Description: A node in the hash table
+ * @key: The key of the node
+ * @value: The value stored in the node
+ * @next: Pointer to the next node
+ */
 typedef struct hash_node_s
 {
 	char *key;
@@ -10,6 +19,13 @@ typedef struct hash_node_s
 	struct hash_node_s *next;
 } hash_node_t;
 
+/**
+ * struct hash_table_s - Hash table structure
+ *
+ * Description: A hash table
+ * @size: The size of the array
+ * @array: The array of hash node pointers
+ */
 typedef struct hash_table_s
 {
 	unsigned long int size;
