@@ -1,10 +1,10 @@
 #include "main.h"
 
 /**
- * factorial - Returns the factorial of a number.
- * @n: The number.
+ * factorial - returns the factorial of a number
+ * @n: number to calculate its factorial
  *
- * Return: The factorial, or -1 if n is negative.
+ * Return: factorial of n, or -1 if n is negative
  */
 int factorial(int n)
 {
