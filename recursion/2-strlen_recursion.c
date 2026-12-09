@@ -1,10 +1,10 @@
 #include "main.h"
 
 /**
- * _strlen_recursion - Returns the length of a string.
- * @s: The string to measure.
+ * _strlen_recursion - returns the length of a string
+ * @s: string to calculate its length
  *
- * Return: The length of the string.
+ * Return: length of the string
  */
 int _strlen_recursion(char *s)
 {
