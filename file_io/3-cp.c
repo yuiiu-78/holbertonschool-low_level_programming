@@ -17,18 +17,54 @@ void close_file(int fd)
 }
 
 /**
- * main - copies the content of one file to another
+ * copy_data - copies data from one file to another
+ * @fd_from: source file descriptor
+ * @fd_to: destination file descriptor
+ * @file_from: source filename
+ * @file_to: destination filename
+ */
+void copy_data(int fd_from, int fd_to, char *file_from, char *file_to)
+{
+	char buffer[1024];
+	ssize_t r, w, total;
+
+	while ((r = read(fd_from, buffer, 1024)) > 0)
+	{
+		total = 0;
+		while (total < r)
+		{
+			w = write(fd_to, buffer + total, r - total);
+			if (w <= 0)
+			{
+				dprintf(STDERR_FILENO, "Error: Can't write to %s\n",
+					file_to);
+				close_file(fd_from);
+				close_file(fd_to);
+				exit(99);
+			}
+			total += w;
+		}
+	}
+	if (r == -1)
+	{
+		dprintf(STDERR_FILENO, "Error: Can't read from file %s\n",
+			file_from);
+		close_file(fd_from);
+		close_file(fd_to);
+		exit(98);
+	}
+}
+
+/**
+ * main - copies the content of a file to another file
  * @argc: number of arguments
  * @argv: array of arguments
  *
- * Return: 0 on success, or an error code on failure
+ * Return: 0 on success
  */
 int main(int argc, char **argv)
 {
 	int fd_from, fd_to;
-	ssize_t r, w;
-	char buffer[1024];
-	ssize_t total;
 
 	if (argc != 3)
 	{
@@ -51,32 +87,7 @@ int main(int argc, char **argv)
 		exit(99);
 	}
 
-	while ((r = read(fd_from, buffer, 1024)) > 0)
-	{
-		total = 0;
-
-		while (total < r)
-		{
-			w = write(fd_to, buffer + total, r - total);
-			if (w == -1 || w == 0)
-			{
-				dprintf(STDERR_FILENO, "Error: Can't write to %s\n",
-					argv[2]);
-				close_file(fd_from);
-				close_file(fd_to);
-				exit(99);
-			}
-			total += w;
-		}
-	}
-
-	if (r == -1)
-	{
-		dprintf(STDERR_FILENO, "Error: Can't read from file %s\n", argv[1]);
-		close_file(fd_from);
-		close_file(fd_to);
-		exit(98);
-	}
+	copy_data(fd_from, fd_to, argv[1], argv[2]);
 
 	close_file(fd_from);
 	close_file(fd_to);
