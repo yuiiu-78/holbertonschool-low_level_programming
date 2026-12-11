@@ -35,6 +35,45 @@ int print_string(char *str)
 }
 
 /**
+ * print_number - prints an integer
+ * @n: integer to print
+ *
+ * Return: number of characters printed
+ */
+int print_number(int n)
+{
+	unsigned int num;
+	char digits[10];
+	int count = 0, i = 0;
+
+	if (n < 0)
+	{
+		if (print_char('-') == -1)
+			return (-1);
+		count++;
+		num = (unsigned int)(-(n + 1)) + 1;
+	}
+	else
+	{
+		num = (unsigned int)n;
+	}
+
+	do {
+		digits[i++] = (num % 10) + '0';
+		num /= 10;
+	} while (num > 0);
+
+	while (i > 0)
+	{
+		if (print_char(digits[--i]) == -1)
+			return (-1);
+		count++;
+	}
+
+	return (count);
+}
+
+/**
  * handle_specifier - handles format conversion
  * @specifier: conversion character
  * @args: variadic arguments
@@ -48,6 +87,9 @@ int handle_specifier(char specifier, va_list args)
 
 	if (specifier == 's')
 		return (print_string(va_arg(args, char *)));
+
+	if (specifier == 'd' || specifier == 'i')
+		return (print_number(va_arg(args, int)));
 
 	if (specifier == '%')
 		return (print_char('%'));
