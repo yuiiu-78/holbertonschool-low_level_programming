@@ -55,14 +55,17 @@ int handle_specifier(char specifier, va_list args)
 	if (print_char('%') == -1)
 		return (-1);
 
-	return (print_char(specifier) == -1 ? -1 : 2);
+	if (print_char(specifier) == -1)
+		return (-1);
+
+	return (2);
 }
 
 /**
  * _printf - produces output according to a format
  * @format: format string
  *
- * Return: number of characters printed
+ * Return: number of characters printed, or -1 on error
  */
 int _printf(const char *format, ...)
 {
@@ -76,8 +79,13 @@ int _printf(const char *format, ...)
 
 	for (i = 0; format[i] != '\0'; i++)
 	{
-		if (format[i] == '%' && format[i + 1] != '\0')
+		if (format[i] == '%')
 		{
+			if (format[i + 1] == '\0')
+			{
+				va_end(args);
+				return (-1);
+			}
 			result = handle_specifier(format[++i], args);
 		}
 		else
